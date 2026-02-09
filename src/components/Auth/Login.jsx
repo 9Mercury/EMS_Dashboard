@@ -1,0 +1,29 @@
+import React from 'react'
+import { useState } from 'react';
+
+function Login({handlelogin}) {
+  
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const submitHandler = (e) => {
+    e.preventDefault();
+    handlelogin(email,password)
+    setEmail('');
+    setPassword('');
+  }
+  return (
+    <div className='flex h-screen w-screen items-center justify-center'>
+        <div className='border-2 rounded-xl border-emerald-600 p-20'>
+            <form
+             onSubmit={(e) => {submitHandler(e)}}
+             className='flex flex-col items-center justify-center'>
+                <input value={email} onChange={(e) => {setEmail(e.target.value)}} required className='text-center text-black outline-none placeholder:text-gray-500 border-2  border-emerald-600 py-2 px-2 text-xl rounded-full' type="email" placeholder='Enter Email' />
+                <input value={password} onChange={(e) => {setPassword(e.target.value)}} required className='text-center text-black outline-none placeholder:text-gray-500 border-2 mt-3 border-emerald-600 py-2 px-2 text-xl rounded-full' type="password" placeholder='Enter Password' />
+                <button className=' mt-5 text-white outline-none placeholder:text-white  mt-3 bg-emerald-600 py-2 px-2 text-xl rounded-full' type='submit'>Login</button>
+            </form>
+        </div>
+    </div>
+  )
+}
+
+export default Login
